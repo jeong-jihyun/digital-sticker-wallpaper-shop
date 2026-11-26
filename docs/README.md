@@ -1,6 +1,21 @@
-# 설계 요약 (PRJ-0013)
-설계 문서 원본: https://docs.google.com/document/d/1LijZpNzHYuA_t9NLJkD30MTMGU3y0LIcXmqDH0Nb_rk/edit
-- 스택: Python + Pillow + reportlab (화면 없이 명령줄)
-- 맡는 일: 검사, 스티커 가공(자르기·흰 테두리), 시트 배치, 배경화면 리사이즈, 미리보기, 안내 PDF, 설명 초안, ZIP
-- 맡지 않는 일: 그림 그리기, Etsy·아이디어스 등록·가격 입력
-- 설계의 설정 파일은 YAML 대신 JSON 으로 만들었음 (추가 설치 없이 쓰려고)
+# PRJ-0001 · 디지털 스티커·배경화면 묶음 준비 도구
+
+## 산출물
+- PRJ-0001_API-설계서_v1.0.docx
+- PRJ-0001_UI-설계서_v1.0.docx
+- PRJ-0001_기능정의서_v1.0.docx
+- PRJ-0001_디자인-시스템_v1.0.docx
+- PRJ-0001_모바일-컨셉-디자인-시안.html
+
+## HTML 실행
+HTML 파일을 Chrome/Edge/Safari에서 열면 하단 탭 이동, 스티커/배경화면 파일 선택, 기본 이미지 메타정보·파일명 점검, 미리보기, 규격 입력, 상품 준비 체크를 확인할 수 있습니다.
+
+## 기존 CLI 실행
+```bash
+python -m pip install -r requirements.txt
+python -m sticker_shop check --stickers ./stickers --wallpapers ./wallpapers
+python -m sticker_shop build --stickers ./stickers --wallpapers ./wallpapers --out ./dist --name "봄 꽃 스티커" --theme 꽃
+```
+
+## 구현 경계
+현재 저장소는 Python CLI입니다. HTML은 모바일 UI 프로토타입이며 실제 이미지 변환·PDF·ZIP 생성은 실행하지 않습니다. 모바일에서 실제 빌드하려면 API 설계서에 명시한 인증된 HTTPS API 및 작업 큐를 신규 구현해야 합니다. Etsy/아이디어스 등록·가격·결제는 범위 밖입니다. 해상도와 크기 설정은 config/specs.json의 예시값입니다. Goodnotes/실제 기기 표시 및 플랫폼 심사는 별도 확인이 필요합니다.
